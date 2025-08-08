@@ -1,0 +1,72 @@
+html {
+  font-size: 14px !important;
+}
+
+.dashboard-root {
+  position: relative;
+  min-height: 90vh;          /* Légèrement réduit */
+  width: 100vw;
+  background: radial-gradient(ellipse at 50% 40%, #151f2c 75%, #141d27 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+/* Logo background premium */
+.dashboard-logo-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 42vw;               /* réduit de 70vw à 42vw pour écrans classiques */
+  min-width: 220px;          /* réduit (avant 650px !) */
+  max-width: 420px;          /* réduit (avant 1100px !) */
+  opacity: 0.12;
+  transform: translate(-50%, -52%);
+  filter: drop-shadow(0 0 40px #26dbff77);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.dashboard-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 760px;           /* réduit (avant 1200px) */
+  margin: 0 auto;
+  display: flex !important;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 28px;                  /* réduit (avant 56px) */
+  min-height: 62vh;           /* réduit (avant 75vh) */
+}
+
+.kpi-column,
+.widget-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;                  /* réduit (avant 32px) */
+  width: 100%;
+}
+
+@media (max-width: 1000px) {
+  .dashboard-content {
+    flex-direction: column !important;
+    align-items: center;
+    gap: 14px;                /* réduit (avant 30px) */
+  }
+  .kpi-column,
+  .widget-column {
+    align-items: center;
+    gap: 10px;                /* réduit (avant 22px) */
+  }
+  .dashboard-logo-bg {
+    width: 66vw;              /* réduit (avant 85vw) */
+    min-width: 160px;         /* réduit (avant 340px) */
+    max-width: 300px;         /* réduit (avant 700px) */
+    top: 47%;
+  }
+}

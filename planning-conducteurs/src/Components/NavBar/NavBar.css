@@ -1,0 +1,55 @@
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: radial-gradient(circle at center, #071B3D 0%, #000000 100%);
+  padding: 0.5rem 2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  height: 70px;
+}
+
+/* Menu principal */
+.menu-zone {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  color: white;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-zone > li {
+  position: relative;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* Sous-menus */
+.submenu {
+  display: none;
+  position: absolute;
+  top: 120%;
+  left: 0;
+  background: #243448;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  z-index: 1000;
+  min-width: 160px;
+}
+
+.menu-zone > li:hover .submenu {
+  display: block;
+}
+
+.submenu li {
+  padding: 0.3rem 0;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.submenu li:hover {
+  color: #00ccff;
+}

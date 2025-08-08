@@ -1,0 +1,26 @@
+// models/VehiculeModel.js
+const VehiculeModel = {
+  immatriculation: "",
+  codeVehicule: "",
+  typeVehicule: "",
+  marque: "",
+  modele: "",
+  anneeMiseEnCirculation: "",
+  capacite: "",
+  adr: false,
+  frigorifique: false,
+  hayon: false,
+  kilometrage: 0,
+  entretien: [],
+  documents: [],
+  alertes: [],
+  disponibilite: [],
+  options: [],
+  statut: "Actif",
+  observations: "",
+  historiqueAffectations: [],
+  dateFinAssurance: "",
+  dateControleTechnique: "",
+  dateProchaineEntretien: "",
+};
+export default VehiculeModel;

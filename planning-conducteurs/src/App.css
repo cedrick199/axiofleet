@@ -1,0 +1,178 @@
+/* 🌌 Fond général avec dégradé radial élégant */
+body, .App {
+  background: radial-gradient(circle at center, #071B3D 0%, #000000 100%);
+  font-family: "Segoe UI", Calibri, Arial, sans-serif;
+  color: #e0e6f5;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* 🧭 Barre de navigation premium */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #002f5f;
+  padding: 12px 32px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+.navbar .brand {
+  font-weight: 900;
+  font-size: 1.5em;
+  color: #ffffff;
+  letter-spacing: 2px;
+}
+
+.navbar button {
+  background: none;
+  border: none;
+  color: #e0e6f5;
+  font-size: 1em;
+  margin: 0 8px;
+  padding: 8px 18px;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+  font-weight: 600;
+  cursor: pointer;
+}
+.navbar button:hover,
+.navbar button.active {
+  background: #ffffff20;
+  color: #ffffff;
+}
+
+/* 🧩 Page d’accueil centrée élégante */
+.page-accueil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.page-accueil img {
+  width: 140px;
+  height: auto;
+  margin-bottom: 40px;
+  filter: drop-shadow(0 0 12px #00b4ff60);
+}
+
+.page-accueil h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.page-accueil p {
+  font-size: 1.2rem;
+  color: #b8c7e0;
+  margin-bottom: 36px;
+}
+
+/* 🧿 Boutons d’accès aux modules */
+.boutons-acces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+}
+
+.bouton-module {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #004488;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.bouton-module:hover {
+  background: #0066cc;
+  transform: translateY(-2px);
+}
+
+/* 📅 Planning */
+.planning-flex {
+  display: flex;
+  gap: 40px;
+  margin: 30px 0;
+  align-items: flex-start;
+}
+
+.planning-main {
+  flex: 1;
+  min-width: 600px;
+}
+
+.planning-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #0f1b2a;
+  box-shadow: 0 2px 16px #00000070;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.planning-table th, .planning-table td {
+  border: 1px solid #445c7a;
+  text-align: center;
+  padding: 10px;
+  color: #f0f4ff;
+  font-size: 0.95rem;
+}
+
+.planning-table th {
+  background: #16365c;
+  font-weight: bold;
+  color: #91c7ff;
+}
+
+/* 🔔 Badges */
+.badge-tournee {
+  background: #b0ffc4;
+  color: #006b2a;
+  padding: 5px 14px;
+  border-radius: 18px;
+  font-weight: 600;
+}
+
+.badge-absence {
+  background: #ffe0b0;
+  color: #8a4600;
+  padding: 5px 14px;
+  border-radius: 18px;
+  font-weight: 600;
+}
+
+/* 📋 Panneau latéral */
+.side-panel {
+  background: #102030;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 16px #00000050;
+  color: #ffffff;
+  width: 300px;
+}
+
+/* 🖥️ Responsive */
+@media (max-width: 950px) {
+  .planning-flex {
+    flex-direction: column;
+  }
+  .side-panel {
+    width: 100%;
+  }
+}

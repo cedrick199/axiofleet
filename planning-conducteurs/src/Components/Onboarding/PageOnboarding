@@ -1,0 +1,352 @@
+import React, { useState } from "react";
+import {
+  Box, Paper, Stack, Typography, Button, Divider, Stepper, Step, StepLabel,
+  Fade, Chip, Avatar, Alert, TextField
+} from "@mui/material";
+import DirectionsBusIcon from "@mui/icons-material/DirectionsBus";
+import EmojiObjectsIcon from "@mui/icons-material/EmojiObjects";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+
+// PALETTE AXIOFLEET
+const COLORS = {
+  bg: "radial-gradient(ellipse at top left, #181d2f 60%, #10141e 100%)",
+  card: "rgba(26,34,54,0.98)",
+  accent: "#39b2cf",
+  blue: "#3550a1",
+  stepper: "#1e2843",
+  stepActive: "#39b2cf",
+  textMain: "#e6f0fa",
+  textSub: "#b8d8f7",
+  border: "#3550a1",
+  chip: "#21e6c1",
+  shadow: "0 8px 32px 0 #152041"
+};
+
+const CONVENTIONS = [
+  { code: "3085", label: "3085 – TRM (Marchandises)", url: "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635061/" },
+  { code: "3133", label: "3133 – Transport de Voyageurs", url: "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635355/" },
+  { code: "3044", label: "3044 – Déménagement", url: "https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635063/" },
+  // Ajoute les conventions utiles
+];
+
+const FAMILLES = [
+  "Messagerie / Distribution", "Froid / Température dirigée", "Lots & Groupage",
+  "Transport dédié / Affrètement", "National / International", "ADR / Matières dangereuses",
+  "Vrac", "Travaux Publics (TP)", "Logistique / 3PL", "Spécialisés", "Agricole",
+  "Postal / Express / Déménagement", "Carburants / Divers", "Traction pure / tractionnaire"
+];
+
+const SEGMENTS = [
+  // Messagerie
+  "Messagerie express", "Distribution régionale", "Dernier kilomètre", "Ramasse/distribution",
+  // Froid
+  "Surgelé / Frais", "Pharma sous température", "Température ambiante contrôlée",
+  // Lots
+  "Lots partiels (LTL)", "Lots complets (FTL)", "Navettes inter-sites", "Groupage/dégroupage",
+  // Dédicacé
+  "Mono-client dédié", "LVC (loc véhicule + cond)", "Navette industrielle",
+  // National/International
+  "National LD", "International UE/hors UE", "Cross-docking",
+  // ADR
+  "ADR toutes classes", "Hydrocarbures", "Déchets dangereux",
+  // Vrac
+  "Vrac solide (céréales, granulats…)", "Vrac liquide", "Benne TP", "Agricole/plateaux",
+  // TP
+  "Chantiers", "Béton (toupie)", "Grues/Multi-bennes", "Matériel chantier",
+  // Logistique
+  "Prépa commandes", "Stockage/entrepôt", "Distribution urbaine", "Reverse, SAV",
+  // Spécialisés
+  "Convoi exceptionnel", "Animaux vivants", "Événementiel", "Déchets DIB", "Bois",
+  // Agricole
+  "Récoltes", "Fourniture", "Négoce",
+  // Postal
+  "Postal", "Courriers express", "Déménagement",
+  // Carburants/Divers
+  "Livraison carburant", "Humanitaire / ONG",
+  // Traction
+  "Traction pure", "Traction postale", "Remorques tiers"
+];
+
+const steps = [
+  "Bienvenue", "Convention collective", "Activité principale", "Types de transports", "Synthèse"
+];
+
+// === STEP COMPONENTS ===
+function Step1_Welcome() {
+  return (
+    <Stack alignItems="center" spacing={3} sx={{ pt: 2 }}>
+      <DirectionsBusIcon sx={{ fontSize: 68, color: COLORS.accent }} />
+      <Typography variant="h3" fontWeight={800} color={COLORS.textMain}>Bienvenue sur Axiofleet</Typography>
+      <Typography variant="h6" color={COLORS.textSub} align="center" maxWidth={600}>
+        Un TMS nouvelle génération pensé pour tous les métiers du transport.
+        <br />Personnalise-le pour ton activité, tu peux tout modifier ensuite.
+      </Typography>
+      <Typography variant="body1" color="#85b2c9" maxWidth={700} align="center" sx={{ pt: 1 }}>
+        <EmojiObjectsIcon sx={{ color: COLORS.accent, mb: "-6px" }} /> Cette configuration optimise tout le paramétrage métier (planning, absences, docs, analytique…)
+      </Typography>
+    </Stack>
+  );
+}
+
+function Step2_Convention({ value, onChange }) {
+  return (
+    <Box sx={{ maxWidth: 650, mx: "auto", pt: 2 }}>
+      <Typography variant="h5" fontWeight={700} color={COLORS.accent} mb={1}>Convention collective</Typography>
+      <Typography color={COLORS.textSub} mb={2}>Sélectionne la convention principale qui régit tes salariés.</Typography>
+      <Stack direction="row" spacing={2} flexWrap="wrap">
+        {CONVENTIONS.map(ccn => (
+          <Chip
+            key={ccn.code}
+            label={ccn.label}
+            clickable
+            color={value === ccn.code ? "primary" : "default"}
+            variant={value === ccn.code ? "filled" : "outlined"}
+            onClick={() => onChange(ccn.code)}
+            sx={{
+              fontWeight: 700, my: 1, bgcolor: value === ccn.code ? COLORS.accent : undefined,
+              color: value === ccn.code ? "#fff" : COLORS.textMain,
+              border: `2px solid ${COLORS.border}`
+            }}
+            avatar={<Avatar sx={{ bgcolor: COLORS.blue, color: "#fff" }}>{ccn.code.slice(-2)}</Avatar>}
+            component="a"
+            href={ccn.url}
+            target="_blank"
+          />
+        ))}
+      </Stack>
+      <TextField
+        fullWidth
+        label="Autre convention collective (code ou intitulé)"
+        sx={{ mt: 3, input: { color: COLORS.textMain } }}
+        value={CONVENTIONS.some(c => c.code === value) ? "" : value}
+        onChange={e => onChange(e.target.value)}
+        InputLabelProps={{ style: { color: COLORS.textSub } }}
+        variant="outlined"
+      />
+    </Box>
+  );
+}
+
+function Step3_Activite({ value, onChange }) {
+  return (
+    <Box sx={{ maxWidth: 650, mx: "auto", pt: 2 }}>
+      <Typography variant="h5" fontWeight={700} color={COLORS.accent} mb={1}>Activité principale</Typography>
+      <Typography color={COLORS.textSub} mb={2}>Décris ou sélectionne ton activité principale. (Ex : "Distribution frais", "TP bennes", "Affrètement national")</Typography>
+      <TextField
+        label="Activité principale"
+        value={value}
+        onChange={e => onChange(e.target.value)}
+        fullWidth
+        autoFocus
+        sx={{ mb: 3, input: { color: COLORS.textMain } }}
+        placeholder="Ex : Messagerie frigorifique régionale"
+        InputLabelProps={{ style: { color: COLORS.textSub } }}
+        variant="outlined"
+      />
+      <Stack direction="row" spacing={1} flexWrap="wrap">
+        {FAMILLES.map(f => (
+          <Chip
+            key={f}
+            label={f}
+            onClick={() => onChange(f)}
+            clickable
+            color={value === f ? "primary" : "default"}
+            variant={value === f ? "filled" : "outlined"}
+            sx={{
+              my: 0.5, bgcolor: value === f ? COLORS.chip : undefined,
+              color: value === f ? "#fff" : COLORS.textMain,
+              border: `2px solid ${COLORS.border}`
+            }}
+          />
+        ))}
+      </Stack>
+    </Box>
+  );
+}
+
+function Step4_Types({ value, onChange }) {
+  return (
+    <Box sx={{ maxWidth: 800, mx: "auto", pt: 2 }}>
+      <Typography variant="h5" fontWeight={700} color={COLORS.accent} mb={1}>
+        Types de transports exercés
+      </Typography>
+      <Typography color={COLORS.textSub} mb={2}>
+        Coche tous les segments/familles qui correspondent à ton activité réelle.
+      </Typography>
+      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
+        {SEGMENTS.map(s => (
+          <Chip
+            key={s}
+            label={s}
+            onClick={() =>
+              value.includes(s)
+                ? onChange(value.filter(v => v !== s))
+                : onChange([...value, s])
+            }
+            clickable
+            color={value.includes(s) ? "primary" : "default"}
+            variant={value.includes(s) ? "filled" : "outlined"}
+            sx={{
+              fontWeight: 700,
+              bgcolor: value.includes(s) ? COLORS.accent : "#222b3a",
+              color: value.includes(s) ? "#fff" : COLORS.textMain,
+              mb: 0.5, border: `2px solid ${COLORS.blue}`
+            }}
+          />
+        ))}
+      </Box>
+    </Box>
+  );
+}
+
+function Step5_Synthese({ profil }) {
+  if (!profil) return null;
+  return (
+    <Paper elevation={0} sx={{
+      bgcolor: COLORS.card,
+      border: `2px solid ${COLORS.accent}`,
+      color: COLORS.textMain,
+      p: 3, borderRadius: 3, mt: 2
+    }}>
+      <Typography variant="h5" fontWeight={800} color={COLORS.accent} mb={2}>
+        ⚡️ Profil entreprise : synthèse paramétrage
+      </Typography>
+      <Stack spacing={2}>
+        <Box>
+          <Typography fontWeight={700}>Convention collective :</Typography>
+          <Typography>{profil.ccn ? (
+            CONVENTIONS.find(c => c.code === profil.ccn)?.label || profil.ccn
+          ) : <i>Non renseigné</i>}</Typography>
+        </Box>
+        <Box>
+          <Typography fontWeight={700}>Activité principale :</Typography>
+          <Typography>{profil.activite || <i>Non renseigné</i>}</Typography>
+        </Box>
+        <Box>
+          <Typography fontWeight={700}>Types de transports :</Typography>
+          <Stack direction="row" flexWrap="wrap" gap={1} mt={1}>
+            {(profil.types?.length > 0)
+              ? profil.types.map(s => <Chip key={s} label={s} size="small" color="info" />)
+              : <Typography color="warning.main">Aucun type sélectionné</Typography>
+            }
+          </Stack>
+        </Box>
+      </Stack>
+      <Divider sx={{ my: 2, bgcolor: "#2f4858" }} />
+      <Alert severity="info" icon={false} sx={{
+        bgcolor: "#1b2138", color: COLORS.textSub, borderLeft: `6px solid ${COLORS.accent}`,
+        fontWeight: 600, mt: 2
+      }}>
+        Ce paramétrage personnalisera toute la configuration d’Axiofleet.<br />
+        <span style={{ color: "#fff" }}>Tu pourras tout modifier dans les paramètres entreprise.</span>
+      </Alert>
+    </Paper>
+  );
+}
+
+// === MAIN PAGE ONBOARDING ===
+export default function PageOnboarding({ onFinish }) {
+  const [activeStep, setActiveStep] = useState(0);
+  const [profil, setProfil] = useState({
+    ccn: "",
+    activite: "",
+    types: []
+  });
+
+  let stepContent = null;
+  switch (activeStep) {
+    case 0:
+      stepContent = <Step1_Welcome />;
+      break;
+    case 1:
+      stepContent = <Step2_Convention value={profil.ccn} onChange={ccn => setProfil(p => ({ ...p, ccn }))} />;
+      break;
+    case 2:
+      stepContent = <Step3_Activite value={profil.activite} onChange={activite => setProfil(p => ({ ...p, activite }))} />;
+      break;
+    case 3:
+      stepContent = <Step4_Types value={profil.types} onChange={types => setProfil(p => ({ ...p, types }))} />;
+      break;
+    case 4:
+      stepContent = <Step5_Synthese profil={profil} />;
+      break;
+    default:
+      break;
+  }
+
+  const isNextEnabled = (() => {
+    if (activeStep === 0) return true;
+    if (activeStep === 1) return !!profil.ccn;
+    if (activeStep === 2) return !!profil.activite;
+    if (activeStep === 3) return Array.isArray(profil.types) && profil.types.length > 0;
+    return true;
+  })();
+
+  return (
+    <Box sx={{
+      minHeight: "100vh", bgcolor: COLORS.bg, py: 8, px: 2,
+      display: "flex", flexDirection: "column", alignItems: "center"
+    }}>
+      <Paper elevation={8} sx={{
+        maxWidth: 950, width: "100%", p: 4, borderRadius: 6,
+        bgcolor: COLORS.card, border: `2.5px solid ${COLORS.border}`, boxShadow: COLORS.shadow
+      }}>
+        <Stepper activeStep={activeStep} alternativeLabel sx={{
+          mb: 4,
+          ".MuiStepLabel-label": { color: COLORS.textSub, fontWeight: 700, fontSize: 16 }
+        }}>
+          {steps.map(label => (
+            <Step key={label}>
+              <StepLabel sx={{ color: COLORS.textSub }}>{label}</StepLabel>
+            </Step>
+          ))}
+        </Stepper>
+        <Fade in>
+          <Box sx={{ minHeight: 280, py: 1 }}>
+            {stepContent}
+          </Box>
+        </Fade>
+        <Stack direction="row" spacing={2} justifyContent="flex-end" mt={4}>
+          {activeStep > 0 && (
+            <Button
+              startIcon={<ArrowBackIcon />}
+              variant="outlined"
+              color="secondary"
+              size="large"
+              onClick={() => setActiveStep(s => Math.max(s - 1, 0))}
+              sx={{ fontWeight: 700, minWidth: 140 }}
+            >
+              Précédent
+            </Button>
+          )}
+          {activeStep < steps.length - 1 && (
+            <Button
+              endIcon={<ArrowForwardIcon />}
+              variant="contained"
+              color="primary"
+              size="large"
+              disabled={!isNextEnabled}
+              sx={{ fontWeight: 700, minWidth: 160, boxShadow: 4 }}
+              onClick={() => setActiveStep(s => Math.min(s + 1, steps.length - 1))}
+            >
+              Suivant
+            </Button>
+          )}
+          {activeStep === steps.length - 1 && (
+            <Button
+              variant="contained"
+              color="success"
+              size="large"
+              endIcon={<ArrowForwardIcon />}
+              sx={{ fontWeight: 700, minWidth: 200, boxShadow: 4 }}
+              onClick={() => onFinish?.(profil)}
+            >
+              Valider & démarrer Axiofleet
+            </Button>
+          )}
+        </Stack>
+      </Paper>
+    </Box>
+  );
+}

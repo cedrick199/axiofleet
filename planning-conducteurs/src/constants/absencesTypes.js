@@ -1,0 +1,31 @@
+// src/constants/absencesTypes.js
+
+export const TYPES_ABSENCE_MAX = [
+  { code: "CP",    label: "Congés payés" },
+  { code: "RTT",   label: "Réduction temps de travail" },
+  { code: "RC",    label: "Repos compensateur" },
+  { code: "AT",    label: "Accident du travail" },
+  { code: "AM",    label: "Arrêt maladie pro" },
+  { code: "MAL",   label: "Maladie" },
+  { code: "MAT",   label: "Congé maternité" },
+  { code: "PAT",   label: "Congé paternité" },
+  { code: "PE",    label: "Parental d’éducation" },
+  { code: "CSS",   label: "Congé sans solde" },
+  { code: "CSSP",  label: "Sans solde partiel" },
+  { code: "FORM",  label: "Formation" },
+  { code: "GREVE", label: "Grève" },
+  { code: "EVF",   label: "Événement familial" },
+  { code: "DVE",   label: "Décès proche" },
+  { code: "ENF",   label: "Enfant malade" },
+  { code: "JOURF", label: "Jour férié chômé" },
+  { code: "MISSION", label: "Mission/détachement" },
+  { code: "MOD",   label: "Modulation" },
+  { code: "SERV",  label: "Service national" },
+  { code: "TRANSF", label: "Transfert d'entreprise" },
+  { code: "SANCTION", label: "Sanction disciplinaire" },
+  { code: "ASTR",  label: "Astreinte" },
+  { code: "GARD",  label: "Garde d'enfant" },
+  { code: "COVID", label: "Covid (maladie, isolement, garde...)" },
+  { code: "QUAR",  label: "Quarantaine sanitaire" },
+  { code: "AUTRE", label: "Autre" }
+];
